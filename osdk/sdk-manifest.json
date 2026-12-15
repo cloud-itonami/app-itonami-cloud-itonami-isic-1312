@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-131-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic1312",
+  "ontologySha256": "05c39f66969d4ae9ad1ef85fe7ec49f419a1272d54657a0eb017d8e3adb1106f",
+  "ontologyMetadataSha256": "cdcf0c4ec70db89acf1575b315388d829b7d0ad8f34f892137a78a5cf7d94166",
+  "sdkTreeSha256": "02fef3a2b67e840b45a5022d18b8606f07f304e213636cdcafb4876e087032ad",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "08266b938a4df287a6c59bb5318e7e39c3001ff986d3c98cdd2943b55afc2e5b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e9f8494a30dc51b07a35db29d78c1d4f3b6dcd25754c0574b908dd77bb8dd8d2"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "11ecb1b1ac86e51f59213fb476ebdfea57a1022d080c16417db59075538a556d"
+    },
+    {
+      "path": "sdk/ontology/actions/approveProposalReview.ts",
+      "sha256": "20e32b52d1a2be913931e57e351cf45ca38e569ff4b9ce74f2483fcf2ede0cef"
+    },
+    {
+      "path": "sdk/ontology/actions/flagQualityDefect.ts",
+      "sha256": "eb98685f9b9a1ff47bacc8df6e2b75fb9173feda5e028849d9fffc7432df1d45"
+    },
+    {
+      "path": "sdk/ontology/actions/logWeavingBatch.ts",
+      "sha256": "acb3a891f5310007e45f5b43249edb8849539c4e6cd3e32259bbc4aff2abbdf0"
+    },
+    {
+      "path": "sdk/ontology/actions/submitComplianceProposal.ts",
+      "sha256": "1ec5e41d737e66e71a7505ef07a66b8431b6299f05adba898f7e6b406595cc86"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyPlantFacility.ts",
+      "sha256": "07b51b9d88487f7081ab0ef6955ac58ec9788864fc77a7e142a068915ae51ab4"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "786a85cad6b1483d7ae7673cad309ba4638587bd12e89a53d46e4b9fab8e4a6c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "bae85c696004359ee04bb6d515e7870137d4a3fabc36b35d09b3bdf558327777"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplianceProposal.ts",
+      "sha256": "b42c5b07186af9c917a42c69db2424a95d0f8a8b5a51b11d71a745632ca9a838"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorRule.ts",
+      "sha256": "fbd0edf0e1f47c68f9d177f6038b6fc4159e445677ffda1122514cbf26d2f12b"
+    },
+    {
+      "path": "sdk/ontology/objects/LoomEquipment.ts",
+      "sha256": "c199510cb59a59b112a7111d65df049f53a2c7fb39ea12c3150629043187a271"
+    },
+    {
+      "path": "sdk/ontology/objects/PlantFacility.ts",
+      "sha256": "10f494268283b3102f726ad8f2570a73391c2a2fe8d248b1e696ada87d04953d"
+    },
+    {
+      "path": "sdk/ontology/objects/QualityInspection.ts",
+      "sha256": "b724ce22b63c5a9bd046d768a54a1ea8c8a339374a24bd126adf8f2156097402"
+    },
+    {
+      "path": "sdk/ontology/objects/WeavingBatch.ts",
+      "sha256": "7ddd736811d0aa0e4007190214b3d9d82f077f304b58a9e3a313937509bd7cbc"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
