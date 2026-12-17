@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceProposal } from './ComplianceProposal.js';
+import type { Isic1312ConceptNode } from './Isic1312ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernorRule {
+export namespace Isic1312CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'description'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'isOverrideable'
-    | 'proposalId'
-    | 'ruleId'
-    | 'ruleName'
-    | 'severity'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly evaluatedProposals: $SingleLinkAccessor<ComplianceProposal>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic1312ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,9 +58,9 @@ export namespace GovernorRule {
     /**
      *   property status: active
      *
-     *   display name: 'Description'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly description: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,39 +82,33 @@ export namespace GovernorRule {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsOverrideable'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOverrideable: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposalId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly ruleId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleName'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly ruleName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Severity'
-     */
-    readonly severity: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace GovernorRule {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernorRule, GovernorRule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1312CrosswalkEdge, Isic1312CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorRule.Props = keyof GovernorRule.Props,
-  > = $Osdk.Instance<GovernorRule, OPTIONS, K>;
+    K extends keyof Isic1312CrosswalkEdge.Props = keyof Isic1312CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic1312CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorRule.Props = keyof GovernorRule.Props,
+    K extends keyof Isic1312CrosswalkEdge.Props = keyof Isic1312CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernorRule extends $ObjectTypeDefinition {
+export interface Isic1312CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernorRule';
-  primaryKeyApiName: 'ruleId';
+  apiName: 'Isic1312CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernorRule.ObjectSet;
-    props: GovernorRule.Props;
-    linksType: GovernorRule.Links;
-    strictProps: GovernorRule.StrictProps;
-    requiredProps: 'ruleId';
-    apiName: 'GovernorRule';
-    description: 'A compliance rule in the governor layer that evaluates proposals for hard or soft violations.';
-    displayName: 'Governor Rule';
+    objectSet: Isic1312CrosswalkEdge.ObjectSet;
+    props: Isic1312CrosswalkEdge.Props;
+    linksType: Isic1312CrosswalkEdge.Links;
+    strictProps: Isic1312CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic1312CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-1312 concepts to external registries.';
+    displayName: 'ISIC-1312 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,30 @@ export interface GovernorRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evaluatedProposals: $ObjectMetadata.Link<ComplianceProposal, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic1312ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ruleId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,9 +193,9 @@ export interface GovernorRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Description'
+       *   display name: 'CrosswalkEdgeId'
        */
-      description: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +217,33 @@ export interface GovernorRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsOverrideable'
+       *   display name: 'OntologyVerificationState'
        */
-      isOverrideable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposalId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'TargetConceptCode'
        */
-      ruleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleName'
+       *   display name: 'TargetSchemeCode'
        */
-      ruleName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Severity'
-       */
-      severity: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface GovernorRule extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernorRule';
+    rid: 'ri.Isic1312CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'ruleId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernorRule = {
+export const Isic1312CrosswalkEdge = {
   type: 'object',
-  apiName: 'GovernorRule',
+  apiName: 'Isic1312CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ruleId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernorRule',
+    rid: 'ri.Isic1312CrosswalkEdge',
   },
-} satisfies GovernorRule & { internalDoNotUseMetadata: { rid: string } } as GovernorRule;
+} satisfies Isic1312CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic1312CrosswalkEdge;

@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-1312" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-131-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.textileweavingplantops" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic1312" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic1312" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Textile Weaving Plant Operations Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for autonomous fabric production plant operations covering weaving batches, loom equipment, quality inspection, and compliance proposals under ISIC 1312 textile weaving standards." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/textile-weaving-plant-ops-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-1312 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-1312: cloud-itonami-isic-1312 — Textile Weaving Plant Operations Actor" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic1312ToRepositoryAnchor",
+    "fromObject": "Isic1312SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic1312ToCanonicalParent",
+    "fromObject": "Isic1312SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-1312-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "WeavingBatch": "batchId",
-  "LoomEquipment": "loomId",
-  "QualityInspection": "inspectionId",
-  "ComplianceProposal": "proposalId",
-  "PlantFacility": "facilityId",
-  "GovernorRule": "ruleId"
+  "Isic1312SchemeEntry": "schemeEntryId",
+  "Isic1312ConceptNode": "conceptNodeId",
+  "Isic1312CrosswalkEdge": "crosswalkEdgeId",
+  "Isic1312Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "log-weaving-batch": {
-    "objectType": "WeavingBatch",
-    "primaryKey": "batchId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic1312SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "flag-quality-defect": {
-    "objectType": "QualityInspection",
-    "primaryKey": "inspectionId"
+  "register-concept-node": {
+    "objectType": "Isic1312ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "submit-compliance-proposal": {
-    "objectType": "ComplianceProposal",
-    "primaryKey": "proposalId"
-  },
-  "approve-proposal-review": {
-    "objectType": "ComplianceProposal",
-    "primaryKey": "proposalId"
-  },
-  "verify-plant-facility": {
-    "objectType": "PlantFacility",
-    "primaryKey": "facilityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic1312CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

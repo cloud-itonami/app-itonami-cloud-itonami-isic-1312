@@ -1,22 +1,16 @@
-export {
-  approveProposalReview,
-  flagQualityDefect,
-  logWeavingBatch,
-  submitComplianceProposal,
-  verifyPlantFacility,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ComplianceProposal,
-  GovernorRule,
-  LoomEquipment,
-  PlantFacility,
-  QualityInspection,
-  WeavingBatch,
+  RepositoryAnchor,
+  Isic1312ConceptNode,
+  Isic1312CrosswalkEdge,
+  Isic1312Receipt,
+  Isic1312SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

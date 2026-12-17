@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LoomEquipment } from './LoomEquipment.js';
+import type { Isic1312SchemeEntry } from './Isic1312SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PlantFacility {
+export namespace Isic1312Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'facilityId'
-    | 'facilityName'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'locationRegion'
-    | 'loomCapacity'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
     | 'verifiedAt';
 
   export interface Links {
-    readonly housedLooms: LoomEquipment.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1312SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,39 +64,45 @@ export namespace PlantFacility {
     /**
      *   property status: active
      *
-     *   display name: 'FacilityId'
-     */
-    readonly facilityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'FacilityName'
-     */
-    readonly facilityName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LocationRegion'
+     *   display name: 'ReceiptId'
      */
-    readonly locationRegion: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LoomCapacity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly loomCapacity: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace PlantFacility {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PlantFacility, PlantFacility.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1312Receipt, Isic1312Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PlantFacility.Props = keyof PlantFacility.Props,
-  > = $Osdk.Instance<PlantFacility, OPTIONS, K>;
+    K extends keyof Isic1312Receipt.Props = keyof Isic1312Receipt.Props,
+  > = $Osdk.Instance<Isic1312Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PlantFacility.Props = keyof PlantFacility.Props,
+    K extends keyof Isic1312Receipt.Props = keyof Isic1312Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PlantFacility extends $ObjectTypeDefinition {
+export interface Isic1312Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PlantFacility';
-  primaryKeyApiName: 'facilityId';
+  apiName: 'Isic1312Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PlantFacility.ObjectSet;
-    props: PlantFacility.Props;
-    linksType: PlantFacility.Links;
-    strictProps: PlantFacility.StrictProps;
-    requiredProps: 'facilityId';
-    apiName: 'PlantFacility';
-    description: 'A physical textile weaving plant facility containing loom equipment and production lines.';
-    displayName: 'Plant Facility';
+    objectSet: Isic1312Receipt.ObjectSet;
+    props: Isic1312Receipt.Props;
+    linksType: Isic1312Receipt.Links;
+    strictProps: Isic1312Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1312Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1312.';
+    displayName: 'ISIC-1312 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface PlantFacility extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      housedLooms: $ObjectMetadata.Link<LoomEquipment, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic1312SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'facilityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,39 +199,45 @@ export interface PlantFacility extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FacilityId'
-       */
-      facilityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FacilityName'
-       */
-      facilityName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LocationRegion'
+       *   display name: 'ReceiptId'
        */
-      locationRegion: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoomCapacity'
+       *   display name: 'RepositoryAnchorId'
        */
-      loomCapacity: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface PlantFacility extends $ObjectTypeDefinition {
        */
       verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PlantFacility';
+    rid: 'ri.Isic1312Receipt';
     status: 'ACTIVE';
-    titleProperty: 'facilityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PlantFacility = {
+export const Isic1312Receipt = {
   type: 'object',
-  apiName: 'PlantFacility',
+  apiName: 'Isic1312Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'facilityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PlantFacility',
+    rid: 'ri.Isic1312Receipt',
   },
-} satisfies PlantFacility & { internalDoNotUseMetadata: { rid: string } } as PlantFacility;
+} satisfies Isic1312Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1312Receipt;
