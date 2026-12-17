@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WeavingBatch } from './WeavingBatch.js';
-import type { GovernorRule } from './GovernorRule.js';
+import type { Isic1312SchemeEntry } from './Isic1312SchemeEntry.js';
+import type { Isic1312CrosswalkEdge } from './Isic1312CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceProposal {
+export namespace Isic1312ConceptNode {
   export type PropertyKeys =
-    | 'citedStandard'
-    | 'confidenceScore'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isHardViolation'
-    | 'isSoftViolation'
-    | 'proposalId'
-    | 'proposalType'
-    | 'submittedAt'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly evaluatingRules: GovernorRule.ObjectSet;
-    readonly referencingProposals: WeavingBatch.ObjectSet;
+    readonly crosswalkEdges: Isic1312CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1312SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CitedStandard'
+     *   display name: 'CanonicalLabel'
      */
-    readonly citedStandard: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,33 +91,33 @@ export namespace ComplianceProposal {
     /**
      *   property status: active
      *
-     *   display name: 'IsHardViolation'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isHardViolation: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsSoftViolation'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSoftViolation: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly proposalId: $PropType['string'];
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposalType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'SchemeEntryId'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +133,35 @@ export namespace ComplianceProposal {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceProposal, ComplianceProposal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1312ConceptNode, Isic1312ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceProposal.Props = keyof ComplianceProposal.Props,
-  > = $Osdk.Instance<ComplianceProposal, OPTIONS, K>;
+    K extends keyof Isic1312ConceptNode.Props = keyof Isic1312ConceptNode.Props,
+  > = $Osdk.Instance<Isic1312ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceProposal.Props = keyof ComplianceProposal.Props,
+    K extends keyof Isic1312ConceptNode.Props = keyof Isic1312ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceProposal extends $ObjectTypeDefinition {
+export interface Isic1312ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceProposal';
-  primaryKeyApiName: 'proposalId';
+  apiName: 'Isic1312ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceProposal.ObjectSet;
-    props: ComplianceProposal.Props;
-    linksType: ComplianceProposal.Links;
-    strictProps: ComplianceProposal.StrictProps;
-    requiredProps: 'proposalId';
-    apiName: 'ComplianceProposal';
-    description: 'An autonomous proposal submitted by the plant operations actor for governor review and potential human sign-off.';
-    displayName: 'Compliance Proposal';
+    objectSet: Isic1312ConceptNode.ObjectSet;
+    props: Isic1312ConceptNode.Props;
+    linksType: Isic1312ConceptNode.Links;
+    strictProps: Isic1312ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic1312ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-1312 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +169,43 @@ export interface ComplianceProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evaluatingRules: $ObjectMetadata.Link<GovernorRule, true>;
-      referencingProposals: $ObjectMetadata.Link<WeavingBatch, true>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic1312CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic1312SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'proposalId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CitedStandard'
+       *   display name: 'CanonicalLabel'
        */
-      citedStandard: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +233,33 @@ export interface ComplianceProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsHardViolation'
+       *   display name: 'HierarchyDepth'
        */
-      isHardViolation: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsSoftViolation'
+       *   display name: 'OntologyVerificationState'
        */
-      isSoftViolation: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'ParentConceptCode'
        */
-      proposalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalType'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposalType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'SchemeEntryId'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +273,21 @@ export interface ComplianceProposal extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceProposal';
+    rid: 'ri.Isic1312ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'proposalId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceProposal = {
+export const Isic1312ConceptNode = {
   type: 'object',
-  apiName: 'ComplianceProposal',
+  apiName: 'Isic1312ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'proposalId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceProposal',
+    rid: 'ri.Isic1312ConceptNode',
   },
-} satisfies ComplianceProposal & { internalDoNotUseMetadata: { rid: string } } as ComplianceProposal;
+} satisfies Isic1312ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic1312ConceptNode;

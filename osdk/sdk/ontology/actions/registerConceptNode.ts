@@ -8,20 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace submitComplianceProposal {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    citedStandard: {
-      displayName: 'CitedStandard';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    confidenceScore: {
-      displayName: 'ConfidenceScore';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,35 +59,35 @@ export namespace submitComplianceProposal {
       nullable: false;
       type: 'string';
     };
-    isHardViolation: {
-      displayName: 'IsHardViolation';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    isSoftViolation: {
-      displayName: 'IsSoftViolation';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    proposalId: {
-      displayName: 'ProposalId';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    proposalType: {
-      displayName: 'ProposalType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    submittedAt: {
-      displayName: 'SubmittedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,12 +104,16 @@ export namespace submitComplianceProposal {
   };
 
   /**
-   * Submits an autonomous operations proposal for governor evaluation. The proposal must cite official regulatory standards per the spec-basis hard-violation rule.
+   * Deterministically register a ISIC-1312 concept node from the official codebook.
    */
   export interface Params {
-    readonly citedStandard: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,15 +123,15 @@ export namespace submitComplianceProposal {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isHardViolation?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly isSoftViolation?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly proposalId: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly proposalType: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace submitComplianceProposal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submits an autonomous operations proposal for governor evaluation. The proposal must cite official regulatory standards per the spec-basis hard-violation rule.
+     * Deterministically register a ISIC-1312 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: submitComplianceProposal.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<submitComplianceProposal.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Submits an autonomous operations proposal for governor evaluation. The proposal must cite official regulatory standards per the spec-basis hard-violation rule.
+ * Deterministically register a ISIC-1312 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} citedStandard
- * @param {ActionParam.PrimitiveType<"double">} confidenceScore
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isHardViolation]
- * @param {ActionParam.PrimitiveType<"boolean">} [isSoftViolation]
- * @param {ActionParam.PrimitiveType<"string">} proposalId
- * @param {ActionParam.PrimitiveType<"string">} proposalType
- * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface submitComplianceProposal extends ActionDefinition<submitComplianceProposal.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'submitComplianceProposal';
-    description: 'Submits an autonomous operations proposal for governor evaluation. The proposal must cite official regulatory standards per the spec-basis hard-violation rule.';
-    displayName: 'Submit Compliance Proposal';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-1312 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      ComplianceProposal: {
+      Isic1312ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: submitComplianceProposal.ParamsDefinition;
-    rid: 'ri.action.submit-compliance-proposal';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'submit-compliance-proposal';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: submitComplianceProposal.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'submitComplianceProposal';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'submit-compliance-proposal';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const submitComplianceProposal: submitComplianceProposal = {
-  apiName: 'submitComplianceProposal',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'submit-compliance-proposal',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
